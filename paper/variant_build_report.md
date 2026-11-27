@@ -1,6 +1,6 @@
 # 两版投稿包构建报告
 
-生成时间：09 November 2026
+生成时间：27 November 2026
 
 | 版本 | 目录 | LaTeX | PDF | Word | Highlights | Cover letter |
 |---|---|---|---|---|---|---|
@@ -21,6 +21,7 @@ v1 原稿已备份为 `soldiff/paper/solar_energy/unidd_solar_energy_v1.tex.bak`
 - 第 6 轮（文献/主张一致性 + 光学消融）：联网核验 23 条文献、24 个 DOI（CrossRef 20 条 + DataCite 4 条），全部真实；补正 DriftJax 第一作者归属（Benaissa et al.），收紧摘要与引言的 novelty 口径以区分 Sol(Di)$^2$T 等代理类数字孪生，结论段改 `numerically validated`，SCAPS 暗态判据按仓库真源补全 OR 分支与 212.10% 相对误差，并把此前已入库但未引用的光学消融写入两版新增 subsection「Scope of the coherent optical model」（参考器件 Jsc 差 0.0071%、梯度差 1.91%；15 组扫描最大梯度差 39.85%）。核验脚本扩到 179/179；E4/E4-H/E4-C/E5 数值与结论一字未动。
 - 参考文献核校：Byrnes 补 v5 日期；[10] 补 SPIE 会议录版本；TFSolver 补止页 52061–52074；新增 DriftJax（第 23 条）。
 - 未改动任何结果与预指定判定：E4 `not met`、E4-H 删失下界、8D 约 3× 全部保留。
+- 第 8 轮（算术/口径/CPiP 校样）：说明 1.10×（E4 全目标）与 Table 7 单偏压 1.22–1.38× 的计时口径差异；把 N^1.85 限定为测量范围内的 apparent exponent 并重申 O(N^3)；Eq.(8) 与 Table 1 补 eta、epsilon_step 取值；0.89%、7.03%、27.74% 标注未舍入真源与复算值；0.83%/0.0071% 加器件限定；E4-C 消除 `reaching best losses` 歧义；E5 限定为无导数基线鲁棒性；Data availability 分层；图 3/4 文件名与编号对齐；Figure 1 标 $1/n_y$；CPiP Program Summary 按现行官方模板合并字段并补完整测试运行说明；投稿信补第三地址、日期随重建更新、负结果后移。
 
 ## CPC 版专有
 

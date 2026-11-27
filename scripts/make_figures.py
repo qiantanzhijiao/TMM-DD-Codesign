@@ -72,8 +72,10 @@ def framework() -> None:
          "Differentiable DD\nNewton solve +\nIFT adjoint", "#e8f2ec"),
         (10.25, Y, 1.55, H, "Observables\n$J$--$V$, EQE, $R$, $T$", "#f4f0e6"),
         (3.50, 1.95, 2.20, 0.85, "AM1.5G $\\Phi(\\lambda)$", "#f4f0e6"),
+        # Round 8: the manuscript defines L = ||y-y*||_2^2 / n_y, so the
+        # schematic must show the 1/n_y normalisation explicitly.
         (9.05, 1.95, 2.75, 0.85,
-         "Loss $\\mathcal{L}=\\|y(\\theta)-y^{*}\\|^2$", "#f4f0e6"),
+         "Normalised loss\n$\\mathcal{L}=\\|y-y^{*}\\|^2/n_y$", "#f4f0e6"),
     ]
     for i, (x, y, w, h, txt, fc) in enumerate(boxes):
         ax.add_patch(FancyBboxPatch(
@@ -181,7 +183,8 @@ def device_and_mesh() -> None:
     ax.legend(frameon=True, facecolor="white", framealpha=0.92,
               edgecolor="#cccccc", loc="lower right")
     fig.tight_layout()
-    save(fig, "fig3_device_and_mesh")
+    # Round 8: this is Figure 4 in the manuscript (device J-V and mesh).
+    save(fig, "fig4_device_and_mesh")
 
 
 # ---------------------------------------------------------------- Fig. 4
@@ -222,7 +225,8 @@ def gradients() -> None:
     ax.grid(alpha=0.25, which="both")
     ax.legend(frameon=False)
     fig.tight_layout()
-    save(fig, "fig4_gradients")
+    # Round 8: this is Figure 3 in the manuscript (gradient verification).
+    save(fig, "fig3_gradients")
 
 
 # ---------------------------------------------------------------- Fig. 5

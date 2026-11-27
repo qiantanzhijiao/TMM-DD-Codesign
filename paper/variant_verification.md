@@ -1,6 +1,6 @@
 # 两版投稿包核验报告
 
-**结果：223/223 项通过，0 项未通过。**
+**结果：257/257 项通过，0 项未通过。**
 
 | 项 | 状态 | 备注 |
 |---|---|---|
@@ -47,6 +47,22 @@
 | CPC: adjoint scaling rows match the recorded timing JSON | PASS |  |
 | CPC: FD baseline numbers match the recorded JSON | PASS |  |
 | CPC: new scripts are citable from Data availability or body | PASS |  |
+| CPC: the two cost-factor timing protocols are distinguished | PASS |  |
+| CPC: N^1.85 is only an apparent exponent, dense limit cubic | PASS |  |
+| CPC: Eq. (8) branch parameters appear in text and Table 1 | PASS |  |
+| CPC: rounded-number provenance is stated | PASS |  |
+| CPC: abstract separates the two optical-ablation devices | PASS |  |
+| CPC: E4-C loss attribution is unambiguous | PASS |  |
+| CPC: E5 is a derivative-free robustness study only | PASS |  |
+| CPC: Data availability separates core and supplementary scripts | PASS |  |
+| CPC: figure filenames match their final numbers | PASS |  |
+| CPC: Figure 1 loss is normalised by n_y | PASS |  |
+| CPC: cover letter carries the third affiliation | PASS |  |
+| CPC: cover letter scopes the 1.10 factor to E4 | PASS |  |
+| CPC: cover letter date is not the stale draft date | PASS |  |
+| CPC: highlights scope the 1.10 factor | PASS |  |
+| CPC: limitations name the two missing comparisons as future work | PASS |  |
+| CPC: conclusions delimit the high-dimensional supplements | PASS |  |
 | CPC: novelty moved into Introduction | PASS |  |
 | CPC: relation paragraph removed from Limitations | PASS |  |
 | CPC: 1.10 gradient-cost wording | PASS |  |
@@ -93,7 +109,8 @@
 | CPC: literal 29.95 | PASS |  |
 | CPC: literal 1.110 | PASS |  |
 | CPC: literal 0.835 | PASS |  |
-| CPC: literal 0.89 | PASS |  |
+| CPC: literal 0.888\% | PASS |  |
+| CPC: literal about 0.9\% | PASS |  |
 | CPC: literal 1.52 | PASS |  |
 | CPC: literal 3.32\times10^{-13} | PASS |  |
 | CPC: literal 1.40\times10^{-7} | PASS |  |
@@ -111,8 +128,8 @@
 | CPC: program summary | PASS |  |
 | CPC: dPV anchor in cover letter | PASS |  |
 | CPC: 25 min reproducibility | PASS |  |
-| CPC: official Program Summary fields | PASS |  |
-| CPC: pinned versions and CPU for Running time | PASS |  |
+| CPC: official CPiP Program Summary fields | PASS |  |
+| CPC: pinned runtime versions and one comprehensive test run | PASS |  |
 | CPC: CPiP enclosure list (README, sample I/O, no Word) | PASS |  |
 | CPC: Word tables | PASS | 8 |
 | CPC: Word images | PASS | 5 |
@@ -164,6 +181,22 @@
 | Solar Energy: adjoint scaling rows match the recorded timing JSON | PASS |  |
 | Solar Energy: FD baseline numbers match the recorded JSON | PASS |  |
 | Solar Energy: new scripts are citable from Data availability or body | PASS |  |
+| Solar Energy: the two cost-factor timing protocols are distinguished | PASS |  |
+| Solar Energy: N^1.85 is only an apparent exponent, dense limit cubic | PASS |  |
+| Solar Energy: Eq. (8) branch parameters appear in text and Table 1 | PASS |  |
+| Solar Energy: rounded-number provenance is stated | PASS |  |
+| Solar Energy: abstract separates the two optical-ablation devices | PASS |  |
+| Solar Energy: E4-C loss attribution is unambiguous | PASS |  |
+| Solar Energy: E5 is a derivative-free robustness study only | PASS |  |
+| Solar Energy: Data availability separates core and supplementary scripts | PASS |  |
+| Solar Energy: figure filenames match their final numbers | PASS |  |
+| Solar Energy: Figure 1 loss is normalised by n_y | PASS |  |
+| Solar Energy: cover letter carries the third affiliation | PASS |  |
+| Solar Energy: cover letter scopes the 1.10 factor to E4 | PASS |  |
+| Solar Energy: cover letter date is not the stale draft date | PASS |  |
+| Solar Energy: highlights scope the 1.10 factor | PASS |  |
+| Solar Energy: limitations name the two missing comparisons as future work | PASS |  |
+| Solar Energy: conclusions delimit the high-dimensional supplements | PASS |  |
 | Solar Energy: novelty moved into Introduction | PASS |  |
 | Solar Energy: relation paragraph removed from Limitations | PASS |  |
 | Solar Energy: 1.10 gradient-cost wording | PASS |  |
@@ -210,7 +243,8 @@
 | Solar Energy: literal 29.95 | PASS |  |
 | Solar Energy: literal 1.110 | PASS |  |
 | Solar Energy: literal 0.835 | PASS |  |
-| Solar Energy: literal 0.89 | PASS |  |
+| Solar Energy: literal 0.888\% | PASS |  |
+| Solar Energy: literal about 0.9\% | PASS |  |
 | Solar Energy: literal 1.52 | PASS |  |
 | Solar Energy: literal 3.32\times10^{-13} | PASS |  |
 | Solar Energy: literal 1.40\times10^{-7} | PASS |  |
@@ -236,4 +270,5 @@
 - 第 5 轮新增 SCAPS 交叉验证专项核验：对照小节与验收表、2/4 判据措辞、实测数值、模型差异归因、可复现脚本链、投稿信口径，以及旧「未执行」表述的清除。
 - 第 6 轮新增主张与文献一致性核验：摘要区分合成器件结果与跨代码对照、novelty 对 Sol(Di)$^2$T 等代理类工作的收紧、DriftJax 第一作者归属、结论段 `numerically validated`、光学消融小节与 `results_optics_ablation.json` 逐值比对，以及 SCAPS 暗态判据与 `acceptance_verdict.json` 逐字一致。
 - 第 7 轮（q/1109）新增：Elsevier 摘要 ≤250 词、全部编号公式/表格均被引用、`n_{\mathrm{i}}^{0}` 记号统一、URL 使用 `url.sty` 与 `lineno` 可移植保护、参考文献按首次引用排序、AI 声明对齐官方措辞、Word 去注释行与双连字符残留、Highlights 去作者注释行，以及三组新证据（光学模型失配厚度反演、稠密伴随成本曲线、有限差分梯度基线）与对应 JSON 逐值核对。
+- 第 8 轮（算术/口径/CPiP 校样）新增：两套计时口径的区分、apparent exponent 与 $O(N^3)$、Eq.(8) 的 eta 与 epsilon_step 取值、0.89%/7.03%/27.74% 的未舍入出处、E4-C 与 E5 措辞、Data availability 分层、图 3/4 文件名、Figure 1 的 $1/n_y$、CPiP 官方字段与完整测试运行说明、投稿信第三地址与日期、Highlights 口径，以及 `runtime_versions.json` 与实测版本的一致性。
 - 仓库地址 https://github.com/qiantanzhijiao/TMM-DD-Codesign 已写入两版稿件、cover letter 与发布包元数据；作者仍需创建 Zenodo 归档回填 DOI、确认 Funding 声明，并在投稿前把仓库可见性改为 Public。

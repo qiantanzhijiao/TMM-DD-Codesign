@@ -39,9 +39,10 @@ $10^{-6}$ & not reached & $\ge$300/43 = $\ge$6.98$\times$ (censored) \\
 \end{tabular}
 \end{table}
 
-L-BFGS used 67 (8-D) and 64 (16-D)
-forward/adjoint evaluations, and Nelder--Mead used 301 and 300
-function calls, reaching best losses of $3.0\times10^{-4}$ and $2.2\times10^{-4}$.
+L-BFGS used 67 (8-D) and 64 (16-D) forward/adjoint evaluations and
+terminated at final losses of $2.7\times10^{-5}$ and $1.5\times10^{-7}$,
+respectively; Nelder--Mead used 301 and 300 function calls and reached best
+losses of $3.0\times10^{-4}$ and $2.2\times10^{-4}$, respectively.
 Of the 10 arm--threshold combinations, 4
 yield a measured ratio (2 of which are the trivial
 first-call row at the loosest threshold), 4 are censored,
@@ -51,8 +52,11 @@ entries comprise the $10^{-4}$ row of both arms and the two stricter
 thresholds of the 16-D arm.
 Measured, uncensored comparisons are available at 1 informative threshold: at $10^{-3}$ the measured advantage is 3.57$\times$ (8-D) against 8.57$\times$ (16-D). The 16-D advantage is larger at every such threshold, consistent with a dimension effect under this fixed-observation protocol. At $10^{-3}$ L-BFGS used 7 and 7 calls in the two arms, whereas Nelder--Mead used 25 and 60. The ratio grows because the derivative-free simplex needs more calls as the dimension increases, while the gradient-based count is unchanged. Because the 8-D arm is a subspace of the 16-D one, the higher-dimensional problem is less constrained, which also lowers its final loss ($1.5\times10^{-7}$ versus $2.7\times10^{-5}$). This is a single-start, noise-free, single-model result, not a general efficiency claim. At $10^{-4}$ and stricter losses the derivative-free run is censored in both arms, so the recorded 12.04$\times$ (8-D) and 13.04$\times$ (16-D) are lower bounds rather than measured ratios; the E4-H PASS at that threshold therefore remains a censored result.
 
-E5 addresses a different question: whether the picture survives changes of
-start point, observation noise and the choice of derivative-free comparator.
+E5 addresses the narrower question of how the derivative-free baselines
+behave under changes of start point, observation noise and comparator
+choice. It contains no gradient-based arm, so it cannot establish whether
+the gradient-based picture itself survives those changes; it is used only
+as robustness evidence for the derivative-free comparison.
 Two deterministically perturbed starts were run against 5
 baselines (Nelder--Mead, Powell, differential evolution, dual annealing and an
 in-house RBF--UCB surrogate), each with a budget of 80 true

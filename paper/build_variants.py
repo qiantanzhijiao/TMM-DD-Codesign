@@ -153,7 +153,8 @@ replacing either stage by a learned surrogate. Log-density variables and an
 implicit-function-theorem adjoint give derivatives of the converged state.
 External checks: optical energy balance $1.44\times10^{-6}$, Beer--Lambert
 limit $1.57\times10^{-8}$, composite gradients $2.78\times10^{-3}$; a
-forward-plus-adjoint evaluation costs $1.10$ times a forward solve. One of
+forward-plus-adjoint evaluation costs $1.10$ times a forward solve
+(E4 full-objective benchmark). One of
 seven physical checks fails at the coarsest grid. All device results are
 synthetic internal numerical benchmarks, not predictions. A synthetic
 three-parameter inverse crime recovers parameters to $0.0022\%$ in 44
@@ -161,8 +162,9 @@ evaluations; the tenfold evaluation-count target is not met in eight
 dimensions (about $3\times$). The advantage is in low-dimensional,
 tight-tolerance gradients and identifiability analysis, not general
 high-dimensional inverse design. Replacing coherent optics with single-pass
-absorption biases the recovered thickness by @@DBIAS@@\%, although reference
-$J_{\mathrm{sc}}$ changes by only $0.0071\%$. A limited SCAPS-1D 3.3.12
+absorption biases the recovered thickness by @@DBIAS@@\% in a 120-nm strongly
+absorbing stack, although the 480-nm reference device $J_{\mathrm{sc}}$
+changes by only $0.0071\%$. A limited SCAPS-1D 3.3.12
 sanity check reproduces the dark $J$--$V$ and imported generation profile;
 two of four pre-specified criteria pass, and illumination results are not
 comparable by construction. No experimental calibration is claimed."""
@@ -177,8 +179,9 @@ interpolation. Log-density variables, an equilibrated damped Newton iteration
 and implicit-function-theorem gradients through one dense transposed solve
 give derivatives of the converged state. External checks give an optical
 energy balance of $1.44\times10^{-6}$, the Beer--Lambert limit to
-$1.57\times10^{-8}$, composite gradient agreement to $2.78\times10^{-3}$ and
-a forward-plus-adjoint evaluation costs $1.10$ times a forward solve. One of
+$1.57\times10^{-8}$ and composite gradient agreement to
+$2.78\times10^{-3}$; a forward-plus-adjoint evaluation costs $1.10$ times a
+forward solve (E4 full-objective benchmark). One of
 seven physical checks fails at the coarsest grid. All device results are
 synthetic internal numerical benchmarks, not predictions. A three-parameter
 synthetic inverse crime recovers parameters to $0.0022\%$ in 44 evaluations.
@@ -187,8 +190,9 @@ dimensions (about $3\times$ at $10^{-3}$): the advantage lies in
 low-dimensional, tight-tolerance gradients, gradient verification and
 identifiability analysis, not general high-dimensional inverse design.
 Replacing coherent optics with single-pass absorption in inverse design
-biases the recovered thickness by @@DBIAS@@\%, although the reference
-$J_{\mathrm{sc}}$ changes by only $0.0071\%$. A limited SCAPS-1D 3.3.12
+biases the recovered thickness by @@DBIAS@@\% in a 120-nm strongly absorbing
+stack, although the 480-nm reference device $J_{\mathrm{sc}}$ changes by
+only $0.0071\%$. A limited SCAPS-1D 3.3.12
 sanity check reproduces the dark $J$--$V$ and imported generation profile;
 two of four pre-specified criteria pass, and illumination results are not
 comparable by construction. No experimental calibration is claimed. The
@@ -214,14 +218,18 @@ PROGRAM_SUMMARY = r"""
 \item[Code Ocean capsule:] (to be added by Technical Editor)
 \item[Licensing provisions:] MIT
 \item[Programming language:] Python 3.13.5; PyTorch 2.15.0 (CPU build),
-NumPy, SciPy 1.15.3, Matplotlib; float64 and complex128 arithmetic
+NumPy 2.1.3, SciPy 1.15.3, Matplotlib 3.10.0; float64 and complex128
+arithmetic. These are the exact versions of the recorded runs;
+\texttt{environment.yml} and \texttt{requirements.txt} specify compatible
+lower bounds, and \texttt{runtime\_versions.json} pins the measured stack.
 \item[Supplementary material:] Recorded optimisation histories, figure
 generation scripts, the optical-coherence ablation and its recorded output,
 the optical-model-misspecification inverse design, the dense-adjoint scaling
-measurement and the finite-difference gradient baseline, native SCAPS-1D
+measurement, the finite-difference gradient baseline, native SCAPS-1D
 3.3.12 outputs (dark and illuminated $J$--$V$, QE, generation read-back and
 graphs), the solver diagnostic log, the cross-code acceptance verdict, the
-pinned SCAPS version record and the SHA-256-pinned run-time deployment.
+pinned SCAPS version record, the SHA-256-pinned run-time deployment, and
+sample input and output data from one comprehensive test run.
 \item[Nature of problem:] Gradient-based co-design of a thin-film solar cell
 requires derivatives of a figure of merit with respect to layer thickness,
 complex refractive index and bulk recombination lifetime. Conventional
@@ -237,27 +245,30 @@ coupled, equilibrated and damped Newton iteration; derivatives of the
 converged state are obtained by the implicit function theorem through a
 single transposed Jacobian solve implemented as a custom
 \texttt{torch.autograd.Function}.
-\item[Restrictions:] One-dimensional, isothermal, steady-state model with
-Boltzmann statistics, ideal Dirichlet selective contacts and a single bulk
-SRH lifetime. No radiative, Auger or surface recombination, no series or
-shunt resistance, no band-gap grading and no band-tail truncation are
-included; the solar input is a coarse 41-point AM1.5G table spanning
-350--800~nm. The electrical solve covers the absorber only, so the transport
-layers enter through optics and contact boundary values. The adjoint uses a
-dense $3(N-2)$ transposed solve whose isolated linear-algebra cost grows
-approximately as $N^{@@SCALEEXP@@}$ over the measured $N=49$--$145$ range;
-this is adequate at the production grid $N=73$ but cubic in the dense limit,
-and a sparse or matrix-free adjoint is future work. The program is a
-numerical kernel, not an experimentally calibrated device predictor.
-\item[Unusual features:] The coherent optical field is evaluated analytically
-at the drift--diffusion mesh nodes; no surrogate model and no interpolation
-are used. The optical and electrical contributions to the thickness gradient
-cancel to a ratio of about 45, which is reported explicitly.
-\item[Additional comments:] None.
-\item[Running time:] About 25 minutes for the complete deterministic
-validation and inverse-design suite (E0--E4) on one core of an Intel Core
-Ultra 9 285H workstation (16 cores) in float64 with seed 0; the
-16-dimensional supplement takes about 23 minutes.
+\item[Additional comments including Restrictions and Unusual features:]
+The model is one-dimensional, isothermal and steady-state, with Boltzmann
+statistics, ideal Dirichlet selective contacts and a single bulk SRH
+lifetime. No radiative, Auger or surface recombination, no series or shunt
+resistance, no band-gap grading and no band-tail truncation are included;
+the solar input is a coarse 41-point AM1.5G table spanning 350--800~nm.
+The electrical solve covers the absorber only, so the transport layers enter
+through optics and contact boundary values. The adjoint uses a dense
+$3(N-2)$ transposed solve: an apparent exponent of $N^{@@SCALEEXP@@}$ fits
+the isolated linear-algebra cost over the measured $N=49$--$145$ range, but
+this is an overhead-dominated small-size regime rather than an asymptotic
+law and the dense solve remains $O(N^3)$; a sparse or matrix-free adjoint is
+future work. An unusual feature is that the coherent optical field is
+evaluated analytically at the drift--diffusion mesh nodes, with no surrogate
+model and no interpolation; the optical and electrical contributions to the
+thickness gradient cancel to a ratio of about 45, which is reported
+explicitly. The program has completed one comprehensive test run on Windows
+11 with an Intel Core Ultra 9 285H and 31.4~GB RAM: the deterministic E0--E4
+suite takes about 25 minutes on one CPU core at seed 0, and the
+16-dimensional supplement about 23 minutes; sample input and output data
+from that run accompany the submission. The program is a numerical kernel,
+not an experimentally calibrated device predictor.
+\item[References:] The references supporting the program are listed at the
+end of the manuscript.
 \end{description}
 """
 
@@ -272,7 +283,10 @@ NOVELTY_PARA = (
     "multilayer instance of that direction. A wall-clock comparison of "
     "inverse-design performance against these programs would require "
     "reproducing their optical and contact models and is outside the scope "
-    "of the present validation study. ")
+    "of the present validation study. A like-for-like comparison of gradient "
+    "correctness or evaluation counts under a simplified common optical and "
+    "contact model is therefore necessary future work, not a result claimed "
+    "here. ")
 
 SCAPS_SECTION = r"""\section{Limited cross-code sanity check with SCAPS-1D 3.3.12}
 \label{sec:scaps}
@@ -332,7 +346,11 @@ $0.82$~V. The SCAPS read-back of the imported $G(z)$ deviates from the
 UniDD profile by $2.4\times10^{-4}\%$ of the mean generation rate, which
 checks the unit conversion and the interpolation onto the SCAPS mesh. The
 short-circuit currents differ by 7.03\% ($32.06$ against
-$29.95$~mA\,cm$^{-2}$), and the EQE shape check gives an RMSE of $0.096$.
+$29.95$~mA\,cm$^{-2}$); this percentage is computed from the unrounded
+currents with the UniDD value as denominator, so recomputing it from the
+rounded values quoted here gives 7.05\% with that denominator and 6.58\%
+with the SCAPS value as denominator. The EQE shape check gives an RMSE of
+$0.096$.
 Open-circuit voltage and fill factor cannot be defined for the SCAPS curve:
 with flat-band, surface-recombination contacts and an intrinsic absorber the
 illuminated SCAPS $J$--$V$ is almost independent of bias up to the
@@ -451,12 +469,28 @@ Table~\ref{tab:adjoint_scaling} times a single-bias forward solve and a
 forward-plus-adjoint evaluation on the five DD meshes used in the recorded
 convergence study, together with the isolated dense
 \texttt{torch.linalg.solve} of size $3(N-2)$ that the IFT node performs.
-The isolated linear-algebra cost grows approximately as
-$N^{@@SCALEEXP@@}$ over the measured range, while the end-to-end gradient
-cost is dominated by the Newton iteration at these mesh sizes. The dense
-adjoint is therefore adequate at the production grid $N=73$ but is the
-limiting factor for much larger meshes; a sparse or matrix-free adjoint is
-left as future work.
+An apparent exponent of $N^{@@SCALEEXP@@}$ fits the isolated dense
+linear-algebra cost over the measured $N=49$--$145$ range only. This is a
+small-size regime in which fixed overheads, cache effects and the Newton
+iteration dominate; it is not an asymptotic scaling law, and the dense
+$3(N-2)$ solve remains $O(N^3)$ asymptotically. The dense adjoint is
+therefore adequate at the production grid $N=73$ but is the limiting factor
+for much larger meshes; a sparse or matrix-free adjoint is left as future
+work.
+
+\textbf{Timing scope of the reported cost factors.} The $1.10\times$ figure
+quoted in the abstract and in Section~\ref{sec:e4} and the
+$1.22$--$1.38\times$ ratios of Table~\ref{tab:adjoint_scaling} are not
+competing estimates of one quantity. The former is the ratio of a
+forward-plus-adjoint evaluation to a forward evaluation of the complete E4
+inverse-design objective (the full observable set, averaged over three
+consecutive runs in the recorded experiment); the latter times a
+single-bias ($V=0$) device solve, taking the minimum of seven repeated runs
+after one warm-up. Both include the Newton iteration. The difference
+reflects the workload, the observable set and the timing protocol (mean of
+three versus best of repeated runs), not a disagreement about whether Newton
+solves are included, and neither ratio is the cost of the adjoint solve
+alone.
 
 \begin{table}[t]
 \caption{Measured adjoint cost versus DD mesh size. Best of repeated runs on
@@ -822,6 +856,118 @@ def polish_round7(text: str) -> str:
     return text
 
 
+def polish_round8(text: str) -> str:
+    """Round-8 fixes applied after polish() and polish_round7().
+
+    Everything here is either a provenance note for a rounded number, a
+    parameter value read from the solver source, a filename/label fix, or a
+    tightened limitation. No recorded result or pre-specified verdict changes.
+    """
+    def sub(old: str, new: str, tag: str) -> None:
+        nonlocal text
+        text = sub_once(text, old, new, tag)
+
+    # --- Eq. (8): pin eta, epsilon_step and the second-branch test ---------
+    sub(r"""where the second branch terminates on the float64 cancellation plateau once
+the Newton step itself is negligible. With $\mathrm{tol}=10^{-9}$ and
+$F_{\mathrm{floor}}=3\times10^{2}$~A\,m$^{-3}$, all solves in this work
+converge in 15--23 iterations. The floor acts on the equilibrated""",
+        r"""where the second branch terminates on the float64 cancellation plateau once
+the Newton step itself is negligible; it fires when
+$\|J^{-1}F\|_{\infty}<10^{-9}$ and $|F|<10^{-3}\,qG_{\max}$. With
+$\mathrm{tol}=10^{-9}$, $\epsilon_{\mathrm{step}}=10^{-9}$,
+$\eta=10^{-3}$ and
+$F_{\mathrm{floor}}=3\times10^{2}$~A\,m$^{-3}$, all solves in this work
+converge in 15--23 iterations. The floor acts on the equilibrated""",
+        "pin Eq. (8) eta and epsilon_step")
+
+    sub(r"""Solver & Newton tolerance & $10^{-9}\,qG_{\max}$, floor $3\times10^2$ A\,m$^{-3}$ \\
+       & potential damping cap & 0.4 V""",
+        r"""Solver & Newton tolerance & $10^{-9}\,qG_{\max}$, floor $3\times10^2$ A\,m$^{-3}$ \\
+       & step/noise branch & $\epsilon_{\mathrm{step}}=10^{-9}$, $\eta=10^{-3}$ \\
+       & potential damping cap & 0.4 V""",
+        "Table 1 step/noise parameters")
+
+    # --- arithmetic provenance: rounded values vs recorded unrounded ones --
+    sub(r"""29.95~mA\,cm$^{-2}$ by 0.89\%; the mean EQE over 21 wavelengths from 380 to""",
+        r"""29.95~mA\,cm$^{-2}$ by about 0.9\% (0.888\% from the unrounded recorded
+currents; the rounded values quoted here give 0.90\%); the mean EQE over 21
+wavelengths from 380 to""",
+        "0.89% rounded-value provenance")
+    n089 = text.count("0.89\\%")
+    if n089 != 2:
+        raise RuntimeError(f"[0.89] expected 2 remaining occurrences, found {n089}")
+    text = text.replace("0.89\\%", "about 0.9\\%")
+
+    sub(r"""$\eta=27.74\%$, with the maximum-power point at 1.00~V and""",
+        r"""$\eta=27.74\%$ (computed from the unrounded $J_{\mathrm{sc}}$,
+$V_{\mathrm{oc}}$ and fill factor; the rounded values quoted here give
+27.76\%), with the maximum-power point at 1.00~V and""",
+        "27.74% rounded-value provenance")
+
+    # --- figure filenames match their final numbers -------------------------
+    sub(r"\includegraphics[width=\columnwidth]{figures/fig4_gradients.pdf}",
+        r"\includegraphics[width=\columnwidth]{figures/fig3_gradients.pdf}",
+        "Figure 3 filename")
+    sub(r"\includegraphics[width=\columnwidth]{figures/fig3_device_and_mesh.pdf}",
+        r"\includegraphics[width=\columnwidth]{figures/fig4_device_and_mesh.pdf}",
+        "Figure 4 filename")
+
+    # --- Data availability: core results vs supplementary experiments ------
+    sub(r"""All numerical values quoted in this paper are generated by
+\mbox{\texttt{experiments\_final.py}} and
+\mbox{\texttt{experiments\_supplement.py}}. An independent""",
+        r"""The core numerical results are generated by
+\mbox{\texttt{experiments\_final.py}} and
+\mbox{\texttt{experiments\_supplement.py}}; the supplementary experiments are
+generated by \url{experiments_E4_highdim.py},
+\url{experiments_E4_factorial.py},
+\url{experiments_baselines.py},
+\url{experiments_optics_ablation.py},
+\url{experiments_optical_inverse.py},
+\url{experiments_adjoint_scaling.py},
+\url{experiments_fd_baseline.py},
+\url{verify_scaps_official_examples.py} and
+\url{experiments_crosscode_fit.py}, each with its recorded JSON output.
+An independent""",
+        "Data availability splits core and supplementary scripts")
+
+    # --- E4 cost factor points at the timing-scope paragraph ---------------
+    sub(r"""case), not the 1.05 quoted in earlier internal notes.""",
+        r"""case), not the 1.05 quoted in earlier internal notes. This ratio refers to
+the full E4 inverse-design objective; the single-bias scaling ratios of
+Table~\ref{tab:adjoint_scaling} use a different workload and timing
+protocol, as set out in Section~\ref{sec:evidence-scaling}.""",
+        "E4 timing-scope pointer")
+
+    # --- conclusions: why the high-dimensional evidence stays limited ------
+    sub(r"""high-dimensional PASS remains a censored lower bound rather than a measured
+speedup.""",
+        r"""high-dimensional PASS remains a censored lower bound rather than a measured
+speedup. That supplement changed design dimension, spectral parametrisation
+and observable count together, and the one-factor E4-C control yields a
+measured ratio at only one informative threshold; neither supports a general
+high-dimensional efficiency claim.""",
+        "conclusions high-dimensional scope")
+    return text
+
+
+def polish_final(text: str) -> str:
+    """Round-8 patches that need the supplement section already inserted."""
+    return sub_once(text,
+        r"""They are robustness evidence and do not revise the $\ge10\times$ verdict stated above.""",
+        r"""They are robustness evidence and do not revise the $\ge10\times$ verdict
+stated above. Two further comparisons are required before the
+differentiability claim can be judged against the state of the art: a
+like-for-like benchmark of gradient correctness or evaluation counts against
+$\partial$PV and DriftJax under a simplified common optical and contact
+model, and a contact-matched SCAPS-1D illuminated $J$--$V$/EQE comparison on
+a single absorber layer. Neither is reported here; experimental calibration
+against measured $J$--$V$, EQE and ellipsometry data remains necessary before
+the kernel is used for device design.""",
+        "Major limitations roadmap")
+
+
 def reorder_bibliography(text: str) -> str:
     """Elsevier numbered style: list references in order of first citation.
 
@@ -939,7 +1085,7 @@ def common(text: str, journal: str, abstract: str) -> str:
         r"reviewed by Molesky et al.~\cite{molesky2018}. " + NOVELTY_PARA
         + "What has been missing is a",
         "novelty in introduction")
-    result = polish_round7(polish(text))
+    result = polish_round8(polish_round7(polish(text)))
     if journal == "Computer Physics Communications":
         result = sub_once(result,
             "Mann et al.\\ introduced\n"
@@ -1016,6 +1162,8 @@ se = with_scaps(se)
 cpc = with_scaps(cpc)
 se = with_evidence(se)
 cpc = with_evidence(cpc)
+se = polish_final(se)
+cpc = polish_final(cpc)
 
 # CPC deposits the program in the CPC Program Library via its Technical
 # Editor; the author-supplied source archive accompanies the submission.
@@ -1111,7 +1259,7 @@ VARIANTS = {
         hl="highlights.txt", hl_docx="highlights.docx",
         highlights=[
             "Poynting-consistent differentiable TMM is coupled to a drift-diffusion solver.",
-            "IFT gradients: full evaluation costs 1.10× a forward solve (10% overhead).",
+            "IFT gradients: full evaluation costs 1.10× a forward solve (E4, 10% overhead).",
             "Optical energy balance holds to 1.44e-6; Beer-Lambert limit to 1.57e-8.",
             "Synthetic inverse crime recovers three parameters to within 0.0022%.",
             "Eight-dimensional speedup is 3x, not 10x; all results are synthetic.",
@@ -1119,7 +1267,9 @@ VARIANTS = {
         letter=[
             ("bold", "Qiong Yan; Peide Yang (corresponding author)"),
             ("plain", "Fujian Jiangxia University, Fuzhou 350108, China; Xiamen "
-                      "University Tan Kah Kee College, Xiamen, China"),
+                      "University Tan Kah Kee College and the Key Laboratory of "
+                      "Intelligent Manufacturing Equipment and Industrial Internet "
+                      "Technology for Universities of Fujian Province, Xiamen, China"),
             ("plain", "Emails: 381007382@qq.com (Qiong Yan); yangpd@xujc.com "
                       "(Peide Yang, corresponding author)"),
             ("blank", ""), ("plain", DATE), ("blank", ""),
@@ -1183,7 +1333,7 @@ VARIANTS = {
         hl="highlights.txt", hl_docx="highlights.docx",
         highlights=[
             "UniDD couples coherent TMM to drift-diffusion in one differentiable graph.",
-            "One adjoint solve; gradient evaluation costs 1.10× a forward solve.",
+            "One adjoint solve; gradient evaluation costs 1.10× a forward solve (E4).",
             "External checks: energy balance 1.44e-6; synthetic inverse crime 0.0022%.",
             "Full suite reproduces in about 25 min on one CPU core at a fixed seed.",
             "The pre-specified 10x target is not met in 8-D; histories are shipped.",
@@ -1191,7 +1341,9 @@ VARIANTS = {
         letter=[
             ("bold", "Qiong Yan; Peide Yang (corresponding author)"),
             ("plain", "Fujian Jiangxia University, Fuzhou 350108, China; Xiamen "
-                      "University Tan Kah Kee College, Xiamen, China"),
+                      "University Tan Kah Kee College and the Key Laboratory of "
+                      "Intelligent Manufacturing Equipment and Industrial Internet "
+                      "Technology for Universities of Fujian Province, Xiamen, China"),
             ("plain", "Emails: 381007382@qq.com (Qiong Yan); yangpd@xujc.com "
                       "(Peide Yang, corresponding author)"),
             ("blank", ""), ("plain", DATE), ("blank", ""),
@@ -1266,9 +1418,10 @@ if HAS_SUPP:
             "interference term: coherent and single-pass optics differ by "
             "only 0.0071% in Jsc for the reference device, while the "
             "thickness-gradient difference reaches 39.85% in thin, strongly "
-            "absorbing stacks. A controlled inverse-design experiment now "
-            "shows that a single-pass optical model biases the recovered "
-            "absorber thickness, and a finite-difference-gradient baseline "
+            "absorbing stacks. A controlled inverse-design experiment in a "
+            "120-nm strongly absorbing stack shows that a single-pass optical "
+            "model biases the recovered absorber thickness, and a "
+            "finite-difference-gradient baseline "
             "isolates the net benefit of the adjoint; the dense-adjoint cost "
             "is measured across five mesh sizes.")
     for variant in VARIANTS.values():
@@ -1344,6 +1497,10 @@ def polish_letters() -> None:
         # optical-model-misspecification and adjoint-scaling tables.
         ("5 tables", "8 tables"),
         ("0.002%", "0.0022%"),
+        # Round 8: the 1.10 factor is the full E4 objective, not the
+        # single-bias scaling benchmark of Table 7.
+        ("(about 10% overhead)",
+         "(about 10% overhead; E4 full-objective benchmark)"),
     ]
     for cfg in VARIANTS.values():
         out = []
@@ -1355,6 +1512,52 @@ def polish_letters() -> None:
 
 
 polish_letters()
+
+
+def polish_letters_round8() -> None:
+    """Move the negative result behind the positive evidence, and shorten it.
+
+    The SCAPS status sentences, the repository link and every recorded number
+    are preserved: only the author-facing framing changes.
+    """
+    for journal, cfg in VARIANTS.items():
+        letter = list(cfg["letter"])
+        marker = ("We would draw attention" if journal == "Solar Energy"
+                  else "For reproducibility")
+        idx = next(i for i, (_, body) in enumerate(letter)
+                   if body.startswith(marker))
+        if journal == "Solar Energy":
+            new = ("The derivative-free benchmark uses true function-call counts; "
+                   "the pre-specified tenfold reduction in eight dimensions is not "
+                   "met (about threefold at moderate accuracy, neither optimiser "
+                   "reaching 1e-4), and the production mesh carries a 1.52% "
+                   "discretisation uncertainty. All data are synthetic: no "
+                   "experimental calibration and no efficiency record are claimed. "
+                   "A SCAPS-1D 3.3.12 comparison was executed and is reported with "
+                   "its pre-specified criteria; two of four criteria pass, and we "
+                   "report it as a limited sanity check, not as validation.")
+        else:
+            new = ("For reproducibility, the source archive includes the recorded "
+                   "optimisation histories together with the negative result: the "
+                   "pre-specified tenfold evaluation-count target is not met in "
+                   "eight dimensions (about threefold at moderate accuracy, neither "
+                   "optimiser reaching 1e-4). All targets are synthetic inverse "
+                   "crimes, and no experimental calibration is claimed. A SCAPS-1D "
+                   "3.3.12 comparison was executed; two of four pre-specified "
+                   "criteria pass, and the illuminated J-V curves are not comparable "
+                   "because the contact models differ. We report it as a limited "
+                   "sanity check, not as validation. The repository at " + REPO_URL +
+                   " is made public at the time of submission.")
+        letter.pop(idx)
+        if idx < len(letter) and letter[idx][0] == "blank":
+            letter.pop(idx)
+        j = next(i for i, (_, body) in enumerate(letter)
+                 if body.startswith("Both authors approved"))
+        letter[j:j] = [("plain", new), ("blank", "")]
+        cfg["letter"] = letter
+
+
+polish_letters_round8()
 
 
 def tex_escape(s: str) -> str:
@@ -1451,6 +1654,7 @@ report = [
     "- 第 6 轮（文献/主张一致性 + 光学消融）：联网核验 23 条文献、24 个 DOI（CrossRef 20 条 + DataCite 4 条），全部真实；补正 DriftJax 第一作者归属（Benaissa et al.），收紧摘要与引言的 novelty 口径以区分 Sol(Di)$^2$T 等代理类数字孪生，结论段改 `numerically validated`，SCAPS 暗态判据按仓库真源补全 OR 分支与 212.10% 相对误差，并把此前已入库但未引用的光学消融写入两版新增 subsection「Scope of the coherent optical model」（参考器件 Jsc 差 0.0071%、梯度差 1.91%；15 组扫描最大梯度差 39.85%）。核验脚本扩到 179/179；E4/E4-H/E4-C/E5 数值与结论一字未动。",
     "- 参考文献核校：Byrnes 补 v5 日期；[10] 补 SPIE 会议录版本；TFSolver 补止页 52061–52074；新增 DriftJax（第 23 条）。",
     "- 未改动任何结果与预指定判定：E4 `not met`、E4-H 删失下界、8D 约 3× 全部保留。",
+    "- 第 8 轮（算术/口径/CPiP 校样）：说明 1.10×（E4 全目标）与 Table 7 单偏压 1.22–1.38× 的计时口径差异；把 N^1.85 限定为测量范围内的 apparent exponent 并重申 O(N^3)；Eq.(8) 与 Table 1 补 eta、epsilon_step 取值；0.89%、7.03%、27.74% 标注未舍入真源与复算值；0.83%/0.0071% 加器件限定；E4-C 消除 `reaching best losses` 歧义；E5 限定为无导数基线鲁棒性；Data availability 分层；图 3/4 文件名与编号对齐；Figure 1 标 $1/n_y$；CPiP Program Summary 按现行官方模板合并字段并补完整测试运行说明；投稿信补第三地址、日期随重建更新、负结果后移。",
     "", "## CPC 版专有", "",
     "- `\\journal{Computer Physics Communications}`、首行注释与 Word 页眉注记全部替换。",
     "- 引言中 `in this journal` / `in Solar Energy` 改为中性表述，并把 ∂PV（CPC 272, 108232）作为该刊锚点。",

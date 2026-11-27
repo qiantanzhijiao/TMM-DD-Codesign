@@ -60,7 +60,8 @@ replacing either stage by a learned surrogate. Log-density variables and an
 implicit-function-theorem adjoint give derivatives of the converged state.
 External checks: optical energy balance $1.44\times10^{-6}$, Beer--Lambert
 limit $1.57\times10^{-8}$, composite gradients $2.78\times10^{-3}$; a
-forward-plus-adjoint evaluation costs $1.10$ times a forward solve. One of
+forward-plus-adjoint evaluation costs $1.10$ times a forward solve
+(E4 full-objective benchmark). One of
 seven physical checks fails at the coarsest grid. All device results are
 synthetic internal numerical benchmarks, not predictions. A synthetic
 three-parameter inverse crime recovers parameters to $0.0022\%$ in 44
@@ -68,8 +69,9 @@ evaluations; the tenfold evaluation-count target is not met in eight
 dimensions (about $3\times$). The advantage is in low-dimensional,
 tight-tolerance gradients and identifiability analysis, not general
 high-dimensional inverse design. Replacing coherent optics with single-pass
-absorption biases the recovered thickness by 0.83\%, although reference
-$J_{\mathrm{sc}}$ changes by only $0.0071\%$. A limited SCAPS-1D 3.3.12
+absorption biases the recovered thickness by 0.83\% in a 120-nm strongly
+absorbing stack, although the 480-nm reference device $J_{\mathrm{sc}}$
+changes by only $0.0071\%$. A limited SCAPS-1D 3.3.12
 sanity check reproduces the dark $J$--$V$ and imported generation profile;
 two of four pre-specified criteria pass, and illumination results are not
 comparable by construction. No experimental calibration is claimed.
@@ -131,7 +133,7 @@ released TFSolver, a PyTorch implementation of the $4\times4$ matrix method
 for planar multilayers with automatic differentiation, designed for
 gradient-based optical inverse design~\cite{liu2025}; it does not solve
 carrier transport. Benaissa et al.\ released DriftJax, a JAX implementation of one-dimensional drift--diffusion with an implicit-function-theorem adjoint and Beer--Lambert absorption~\cite{driftjax2026}; it likewise omits coherent multilayer optics. Differentiable electromagnetics more broadly has been
-reviewed by Molesky et al.~\cite{molesky2018}. Relative to these programs, the contribution of UniDD is not the differentiability of the electrical solver as such, but the retention of fully coherent optics, an explicit self-consistent DD solve and exact implicit gradients inside one differentiable composition, with no learned surrogate at either stage. $\partial$PV itself identified the coupling of drift--diffusion to a Maxwell solver as a direction opened by differentiable programming; UniDD realises the coherent-multilayer instance of that direction. A wall-clock comparison of inverse-design performance against these programs would require reproducing their optical and contact models and is outside the scope of the present validation study. What has been missing is a
+reviewed by Molesky et al.~\cite{molesky2018}. Relative to these programs, the contribution of UniDD is not the differentiability of the electrical solver as such, but the retention of fully coherent optics, an explicit self-consistent DD solve and exact implicit gradients inside one differentiable composition, with no learned surrogate at either stage. $\partial$PV itself identified the coupling of drift--diffusion to a Maxwell solver as a direction opened by differentiable programming; UniDD realises the coherent-multilayer instance of that direction. A wall-clock comparison of inverse-design performance against these programs would require reproducing their optical and contact models and is outside the scope of the present validation study. A like-for-like comparison of gradient correctness or evaluation counts under a simplified common optical and contact model is therefore necessary future work, not a result claimed here. What has been missing is a
 framework that retains \emph{both} full coherent multilayer optics and a
 \emph{self-consistent} DD solve, couples them without a surrogate or an
 interpolation layer, and differentiates the composition exactly.
@@ -338,7 +340,10 @@ far from a root. We instead use
   \label{eq:convergence}
 \end{equation}
 where the second branch terminates on the float64 cancellation plateau once
-the Newton step itself is negligible. With $\mathrm{tol}=10^{-9}$ and
+the Newton step itself is negligible; it fires when
+$\|J^{-1}F\|_{\infty}<10^{-9}$ and $|F|<10^{-3}\,qG_{\max}$. With
+$\mathrm{tol}=10^{-9}$, $\epsilon_{\mathrm{step}}=10^{-9}$,
+$\eta=10^{-3}$ and
 $F_{\mathrm{floor}}=3\times10^{2}$~A\,m$^{-3}$, all solves in this work
 converge in 15--23 iterations. The floor acts on the equilibrated
 residual vector: row--column equilibration places the Poisson and the
@@ -454,6 +459,7 @@ Device & nodes $N$ & 73 (production), 49--145 (convergence) \\
        & mobility $\mu_{n,p}$ & $2\times10^{-4}$ m$^2$\,V$^{-1}$\,s$^{-1}$ \\
        & SRH lifetime $\tau_{n,p}$ & 300 ns \\
 Solver & Newton tolerance & $10^{-9}\,qG_{\max}$, floor $3\times10^2$ A\,m$^{-3}$ \\
+       & step/noise branch & $\epsilon_{\mathrm{step}}=10^{-9}$, $\eta=10^{-3}$ \\
        & potential damping cap & 0.4 V \\
        & bias-continuation step & 0.05 V \\
        & adjoint system size & $3(N-2)=213$ \\
@@ -539,7 +545,7 @@ scale with a Newton-step test (Eq.~\eqref{eq:convergence}) removed the bias.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/fig4_gradients.pdf}
+  \includegraphics[width=\columnwidth]{figures/fig3_gradients.pdf}
   \caption{(a) Ratio of automatic derivatives to fourth-order Richardson
   finite differences for each design parameter; labels give the relative
   deviation and the vertical axis is explicitly truncated and labelled
@@ -560,7 +566,9 @@ of 1.208, within the expected 1--2 range. For spatially uniform generation
 the computed $J_{\mathrm{sc}}=35.42$~mA\,cm$^{-2}$ reaches 0.980 of the
 analytic limit $qGL=36.15$~mA\,cm$^{-2}$. The EQE-integrated short-circuit
 current, 29.68~mA\,cm$^{-2}$, differs from the $J$--$V$ value
-29.95~mA\,cm$^{-2}$ by 0.89\%; the mean EQE over 21 wavelengths from 380 to
+29.95~mA\,cm$^{-2}$ by about 0.9\% (0.888\% from the unrounded recorded
+currents; the rounded values quoted here give 0.90\%); the mean EQE over 21
+wavelengths from 380 to
 790~nm is 0.881. The optical upper bound on $J_{\mathrm{sc}}$ obtained by
 assuming that every absorbed photon is collected is 32.47~mA\,cm$^{-2}$, so
 the DD result (29.95) is consistent with, and 7.8\% below, that bound.
@@ -570,7 +578,9 @@ $T=0.0010$.
 For the reference stack the illuminated $J$--$V$
 (Fig.~\ref{fig:device}a) gives $J_{\mathrm{sc}}=29.95$~mA\,cm$^{-2}$,
 $V_{\mathrm{oc}}=1.110$~V, $\mathrm{FF}=0.835$ and
-$\eta=27.74\%$, with the maximum-power point at 1.00~V and
+$\eta=27.74\%$ (computed from the unrounded $J_{\mathrm{sc}}$,
+$V_{\mathrm{oc}}$ and fill factor; the rounded values quoted here give
+27.76\%), with the maximum-power point at 1.00~V and
 27.74~mA\,cm$^{-2}$. These numbers must be read as \emph{synthetic}
 illustrations: the incident spectrum is a coarse 350--800~nm tabulation,
 radiative and Auger recombination, surface recombination, series resistance
@@ -593,7 +603,7 @@ inconsistent discretisation, and we report the uncertainty explicitly.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{figures/fig3_device_and_mesh.pdf}
+  \includegraphics[width=\columnwidth]{figures/fig4_device_and_mesh.pdf}
   \caption{(a) Illuminated $J$--$V$ characteristic of the reference stack on
   the production grid and its maximum-power point. (b) Mesh convergence of
   $J_{\mathrm{sc}}$; the dashed line is the Richardson-extrapolated limit and
@@ -632,7 +642,7 @@ $R+T\le1$ at every $\lambda$ & yes & yes & yes \\
 equilibrium dark current & 0~A\,m$^{-2}$ & $<10^{-6}$ & yes \\
 dark ideality factor & 1.208 & 1--2 & yes \\
 uniform-$G$ $J_{\mathrm{sc}}/qGL$ & 0.980 & $\pm5\%$ & yes \\
-EQE vs.\ $J$--$V$ $J_{\mathrm{sc}}$ & 0.89\% & $<5\%$ & yes \\
+EQE vs.\ $J$--$V$ $J_{\mathrm{sc}}$ & about 0.9\% & $<5\%$ & yes \\
 $J_{\mathrm{sc}}\le 1.02\times$ optical bound & 29.95 vs.\ 32.47 & yes & yes \\
 $N=49$ vs.\ $N=97$ $J_{\mathrm{sc}}$ change & 2.48\% & $<2\%$ & \textbf{no} \\
 \bottomrule
@@ -710,7 +720,10 @@ knots are poorly recovered. The pre-specified target of a $\ge10\times$
 evaluation reduction in eight dimensions is therefore \textbf{not met}, and
 we do not claim it. The measured forward-plus-adjoint cost is a factor of 1.10 over a
 single forward solve (forward 2.21~s, forward+backward 2.43~s in the 3-D
-case), not the 1.05 quoted in earlier internal notes.
+case), not the 1.05 quoted in earlier internal notes. This ratio refers to
+the full E4 inverse-design objective; the single-bias scaling ratios of
+Table~\ref{tab:adjoint_scaling} use a different workload and timing
+protocol, as set out in Section~\ref{sec:evidence-scaling}.
 
 Table~\ref{tab:benchmark} gives the exact counts. The conclusion is
 that exact IFT gradients give a clear advantage for tight tolerances in low
@@ -833,9 +846,10 @@ $10^{-6}$ & not reached & $\ge$300/43 = $\ge$6.98$\times$ (censored) \\
 \end{tabular}
 \end{table}
 
-L-BFGS used 67 (8-D) and 64 (16-D)
-forward/adjoint evaluations, and Nelder--Mead used 301 and 300
-function calls, reaching best losses of $3.0\times10^{-4}$ and $2.2\times10^{-4}$.
+L-BFGS used 67 (8-D) and 64 (16-D) forward/adjoint evaluations and
+terminated at final losses of $2.7\times10^{-5}$ and $1.5\times10^{-7}$,
+respectively; Nelder--Mead used 301 and 300 function calls and reached best
+losses of $3.0\times10^{-4}$ and $2.2\times10^{-4}$, respectively.
 Of the 10 arm--threshold combinations, 4
 yield a measured ratio (2 of which are the trivial
 first-call row at the loosest threshold), 4 are censored,
@@ -845,8 +859,11 @@ entries comprise the $10^{-4}$ row of both arms and the two stricter
 thresholds of the 16-D arm.
 Measured, uncensored comparisons are available at 1 informative threshold: at $10^{-3}$ the measured advantage is 3.57$\times$ (8-D) against 8.57$\times$ (16-D). The 16-D advantage is larger at every such threshold, consistent with a dimension effect under this fixed-observation protocol. At $10^{-3}$ L-BFGS used 7 and 7 calls in the two arms, whereas Nelder--Mead used 25 and 60. The ratio grows because the derivative-free simplex needs more calls as the dimension increases, while the gradient-based count is unchanged. Because the 8-D arm is a subspace of the 16-D one, the higher-dimensional problem is less constrained, which also lowers its final loss ($1.5\times10^{-7}$ versus $2.7\times10^{-5}$). This is a single-start, noise-free, single-model result, not a general efficiency claim. At $10^{-4}$ and stricter losses the derivative-free run is censored in both arms, so the recorded 12.04$\times$ (8-D) and 13.04$\times$ (16-D) are lower bounds rather than measured ratios; the E4-H PASS at that threshold therefore remains a censored result.
 
-E5 addresses a different question: whether the picture survives changes of
-start point, observation noise and the choice of derivative-free comparator.
+E5 addresses the narrower question of how the derivative-free baselines
+behave under changes of start point, observation noise and comparator
+choice. It contains no gradient-based arm, so it cannot establish whether
+the gradient-based picture itself survives those changes; it is used only
+as robustness evidence for the derivative-free comparison.
 Two deterministically perturbed starts were run against 5
 baselines (Nelder--Mead, Powell, differential evolution, dual annealing and an
 in-house RBF--UCB surrogate), each with a budget of 80 true
@@ -944,7 +961,11 @@ $0.82$~V. The SCAPS read-back of the imported $G(z)$ deviates from the
 UniDD profile by $2.4\times10^{-4}\%$ of the mean generation rate, which
 checks the unit conversion and the interpolation onto the SCAPS mesh. The
 short-circuit currents differ by 7.03\% ($32.06$ against
-$29.95$~mA\,cm$^{-2}$), and the EQE shape check gives an RMSE of $0.096$.
+$29.95$~mA\,cm$^{-2}$); this percentage is computed from the unrounded
+currents with the UniDD value as denominator, so recomputing it from the
+rounded values quoted here gives 7.05\% with that denominator and 6.58\%
+with the SCAPS value as denominator. The EQE shape check gives an RMSE of
+$0.096$.
 Open-circuit voltage and fill factor cannot be defined for the SCAPS curve:
 with flat-band, surface-recombination contacts and an intrinsic absorber the
 illuminated SCAPS $J$--$V$ is almost independent of bias up to the
@@ -1035,12 +1056,28 @@ Table~\ref{tab:adjoint_scaling} times a single-bias forward solve and a
 forward-plus-adjoint evaluation on the five DD meshes used in the recorded
 convergence study, together with the isolated dense
 \texttt{torch.linalg.solve} of size $3(N-2)$ that the IFT node performs.
-The isolated linear-algebra cost grows approximately as
-$N^{1.85}$ over the measured range, while the end-to-end gradient
-cost is dominated by the Newton iteration at these mesh sizes. The dense
-adjoint is therefore adequate at the production grid $N=73$ but is the
-limiting factor for much larger meshes; a sparse or matrix-free adjoint is
-left as future work.
+An apparent exponent of $N^{1.85}$ fits the isolated dense
+linear-algebra cost over the measured $N=49$--$145$ range only. This is a
+small-size regime in which fixed overheads, cache effects and the Newton
+iteration dominate; it is not an asymptotic scaling law, and the dense
+$3(N-2)$ solve remains $O(N^3)$ asymptotically. The dense adjoint is
+therefore adequate at the production grid $N=73$ but is the limiting factor
+for much larger meshes; a sparse or matrix-free adjoint is left as future
+work.
+
+\textbf{Timing scope of the reported cost factors.} The $1.10\times$ figure
+quoted in the abstract and in Section~\ref{sec:e4} and the
+$1.22$--$1.38\times$ ratios of Table~\ref{tab:adjoint_scaling} are not
+competing estimates of one quantity. The former is the ratio of a
+forward-plus-adjoint evaluation to a forward evaluation of the complete E4
+inverse-design objective (the full observable set, averaged over three
+consecutive runs in the recorded experiment); the latter times a
+single-bias ($V=0$) device solve, taking the minimum of seven repeated runs
+after one warm-up. Both include the Newton iteration. The difference
+reflects the workload, the observable set and the timing protocol (mean of
+three versus best of repeated runs), not a disagreement about whether Newton
+solves are included, and neither ratio is the cost of the adjoint solve
+alone.
 
 \begin{table}[t]
 \caption{Measured adjoint cost versus DD mesh size. Best of repeated runs on
@@ -1134,7 +1171,15 @@ itself is solved to $10^{-14}$.
 
 \textbf{Benchmark scope.} The $\ge10\times$ evaluation-count target is not
 met in eight dimensions; the main E4 benchmark compares a single starting point,
-a single noise-free synthetic target and two optimisers. The E4-C and E5 supplements of Section~\ref{sec:supplements} add a one-factor dimension control, multiple starts, measurement noise and five derivative-free baselines. They are robustness evidence and do not revise the $\ge10\times$ verdict stated above.
+a single noise-free synthetic target and two optimisers. The E4-C and E5 supplements of Section~\ref{sec:supplements} add a one-factor dimension control, multiple starts, measurement noise and five derivative-free baselines. They are robustness evidence and do not revise the $\ge10\times$ verdict
+stated above. Two further comparisons are required before the
+differentiability claim can be judged against the state of the art: a
+like-for-like benchmark of gradient correctness or evaluation counts against
+$\partial$PV and DriftJax under a simplified common optical and contact
+model, and a contact-matched SCAPS-1D illuminated $J$--$V$/EQE comparison on
+a single absorber layer. Neither is reported here; experimental calibration
+against measured $J$--$V$, EQE and ellipsometry data remains necessary before
+the kernel is used for device design.
 
 %% ============================================================================
 \section{Conclusions}
@@ -1153,7 +1198,7 @@ External optical checks pass to $10^{-6}$--$10^{-8}$, composite gradients
 agree with high-order finite differences to $10^{-4}$--$10^{-3}$, and the
 physical checks reproduce zero equilibrium dark current, a diode ideality
 factor of 1.208, the $qGL$ limit to 2\% and EQE/$J$--$V$ current consistency
-to 0.89\%. Three-parameter inverse design recovers all parameters to within
+to about 0.9\%. Three-parameter inverse design recovers all parameters to within
 0.0022\% in 44 evaluations.
 
 The study also identifies where the approach does not yet deliver: the high-dimensional gradient advantage is about $3\times$ rather
@@ -1170,7 +1215,10 @@ sparse high-dimensional adjoints as the natural next steps. The E4-C and E5
 supplements add a controlled dimension comparison and a noisy multi-start
 robustness study; they qualify but do not overturn this picture, and the
 high-dimensional PASS remains a censored lower bound rather than a measured
-speedup.
+speedup. That supplement changed design dimension, spectral parametrisation
+and observable count together, and the one-factor E4-C control yields a
+measured ratio at only one informative threshold; neither supports a general
+high-dimensional efficiency claim.
 
 %% ============================================================================
 \section*{Declaration of competing interest}
@@ -1192,9 +1240,19 @@ The complete deterministic experiment suite, the recorded result files, the
 figure-generation scripts and the consistency-check script accompany the
 submission and are publicly available from the versioned repository
 \url{https://github.com/qiantanzhijiao/TMM-DD-Codesign} at the time of submission, under the MIT licence; a frozen
-Zenodo archive with a DOI will be linked before publication. All numerical values quoted in this paper are generated by
+Zenodo archive with a DOI will be linked before publication. The core numerical results are generated by
 \mbox{\texttt{experiments\_final.py}} and
-\mbox{\texttt{experiments\_supplement.py}}. An independent
+\mbox{\texttt{experiments\_supplement.py}}; the supplementary experiments are
+generated by \url{experiments_E4_highdim.py},
+\url{experiments_E4_factorial.py},
+\url{experiments_baselines.py},
+\url{experiments_optics_ablation.py},
+\url{experiments_optical_inverse.py},
+\url{experiments_adjoint_scaling.py},
+\url{experiments_fd_baseline.py},
+\url{verify_scaps_official_examples.py} and
+\url{experiments_crosscode_fit.py}, each with its recorded JSON output.
+An independent
 cross-code comparison was executed with SCAPS-1D 3.3.12: the
 single-layer definition, the SI-unit generation profile, the script
 chain, the native SCAPS outputs, the solver diagnostic log and the

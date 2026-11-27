@@ -24,11 +24,17 @@ no interpolation between the optical and electrical grids are involved.
 | `scaps_run/` | Official SCAPS templates, generated inputs, runtime manifest and real SCAPS 3.3.12 outputs |
 | `docs/` | Experiment design, journal assessment, reviewer-note reconciliation |
 | `tests/` | Regression tests, including the optical energy-balance checks |
+| `runtime_versions.json` | Exact versions of the recorded runtime stack |
+| `scripts/record_runtime_versions.py` | Regenerates the version pin |
 
 ## Install
 
 Python 3.11 or newer is recommended. The recorded runs used Python 3.13.5,
-PyTorch 2.x, NumPy, SciPy 1.15 and Matplotlib on CPU in float64.
+PyTorch 2.15.0+cpu, NumPy 2.1.3, SciPy 1.15.3 and Matplotlib 3.10.0 on CPU in
+float64, on Windows 11 with an Intel Core Ultra 9 285H and 31.4 GB RAM.
+`runtime_versions.json` pins this exact stack (regenerate it with
+`python scripts/record_runtime_versions.py`); `environment.yml` and
+`requirements.txt` give compatible lower bounds, not a lock file.
 
 ```
 python -m venv .venv
@@ -40,6 +46,15 @@ Pandoc and a TeX distribution are needed only if you want to rebuild the Word
 and PDF manuscripts. The numerical experiments do not need them.
 
 The code repository is https://github.com/qiantanzhijiao/TMM-DD-Codesign.
+
+## Sample input and output for one comprehensive test run
+
+`experiments/experiments_final.py` is the executable input for the complete
+deterministic E0-E4 test run; `results/results_final.json` is its recorded
+output and `paper/cpc/` contains the manuscript rebuilt from it. The run takes
+about 25 minutes on one CPU core at seed 0. No external data files and no
+commercial solver are needed for this test run; the SCAPS-1D comparison is a
+separate, optional cross-code check.
 
 ## Reproduce
 
@@ -77,7 +92,7 @@ are not included: their generation-rate formula, convergence test and
 evaluation counter were superseded and must not be cited.
 
 The active manuscript checker is `python paper/verify_variants.py`, which
-validates both journal packages (223/223 checks) against the recorded results.
+validates both journal packages (257/257 checks) against the recorded results.
 `scripts/check_consistency.py` is the archived v1 checker (161/161 on the
 original Solar Energy draft); it exits with code 2 instead of reporting
 spurious failures against the current v2 packages.

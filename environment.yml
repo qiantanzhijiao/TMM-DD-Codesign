@@ -1,4 +1,5 @@
 name: unidd
+# Compatible lower bounds only; exact recorded versions: runtime_versions.json
 channels:
   - pytorch
   - conda-forge
