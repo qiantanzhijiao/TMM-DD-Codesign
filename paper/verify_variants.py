@@ -88,7 +88,7 @@ for tag, (folder, stem, cstem, journal) in VARIANTS.items():
     ck(f"{tag}: AI declaration retained and author-specified wording",
        "Declaration of generative AI and AI-assisted technologies" in flat
        and "in the writing process" in flat
-       and "Doubao" in flat
+       and "generative AI tools" in flat
        and "During the preparation of this work" in flat
        and "take full responsibility for the content" in flat
        and "No AI tool was used" in flat
@@ -506,7 +506,9 @@ for tag, (folder, stem, cstem, journal) in VARIANTS.items():
        and "automatic- differentiation" not in plain
        and "\\ref{" not in plain)
     ck(f"{tag}: Word AI disclosure",
-       "Declaration of generative AI" in plain and "Doubao" in plain)
+       "Declaration of generative AI" in plain
+       and "generative AI tools" in plain
+       and "Doubao" not in plain)
     ck(f"{tag}: Word carries repository URL", REPO_URL in plain)
 
 n_pass = sum(1 for _, ok, _ in checks if ok)

@@ -22,7 +22,7 @@ v1 原稿已备份为 `soldiff/paper/solar_energy/unidd_solar_energy_v1.tex.bak`
 - 参考文献核校：Byrnes 补 v5 日期；[10] 补 SPIE 会议录版本；TFSolver 补止页 52061–52074；新增 DriftJax（第 23 条）。
 - 未改动任何结果与预指定判定：E4 `not met`、E4-H 删失下界、8D 约 3× 全部保留。
 - 第 8 轮（算术/口径/CPiP 校样）：说明 1.10×（E4 全目标）与 Table 7 单偏压 1.22–1.38× 的计时口径差异；把 N^1.85 限定为测量范围内的 apparent exponent 并重申 O(N^3)；Eq.(8) 与 Table 1 补 eta、epsilon_step 取值；0.89%、7.03%、27.74% 标注未舍入真源与复算值；0.83%/0.0071% 加器件限定；E4-C 消除 `reaching best losses` 歧义；E5 限定为无导数基线鲁棒性；Data availability 分层；图 3/4 文件名与编号对齐；Figure 1 标 $1/n_y$；CPiP Program Summary 按现行官方模板合并字段并补完整测试运行说明；投稿信补第三地址、日期随重建更新、负结果后移。
-- 第 9 轮（作者指定 AI 声明）：按作者提供的文本替换两版 Generative AI 声明——标题改为 `Declaration of generative AI and AI-assisted technologies in the writing process`，工具明确为 Doubao，用途限定为学术英语语法润色，并补入逐条审阅修订、与实验记录核对数字、承担全部责任、未用 AI 生成数据/结果/图像。两版投稿信中与该声明绑定的具体用途表述改为中性引用，避免口径冲突。未改动任何数值、结果或科学结论。
+- 第 9 轮（AI 声明修订，不点名工具）：按 CPC 通用声明口径替换两版 Generative AI 声明——标题为 `Declaration of generative AI and AI-assisted technologies in the writing process`，表述为 `used generative AI tools for academic English grammar polishing`（不写具体工具名），并保留逐条审阅修订、与实验记录核对数字、承担全部责任、未用 AI 生成数据/结果/图像。两版投稿信中与该声明绑定的具体用途表述保持中性引用，避免口径冲突。未改动任何数值、结果或科学结论。
 
 ## CPC 版专有
 
