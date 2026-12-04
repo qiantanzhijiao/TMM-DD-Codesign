@@ -85,10 +85,14 @@ for tag, (folder, stem, cstem, journal) in VARIANTS.items():
        REPO_URL in tex and "REPOSITORY-URL" not in tex)
     ck(f"{tag}: cover letter carries repository URL",
        REPO_URL in (folder / f"{cstem}.tex").read_text(encoding="utf-8"))
-    ck(f"{tag}: AI declaration retained and Elsevier-aligned",
+    ck(f"{tag}: AI declaration retained and author-specified wording",
        "Declaration of generative AI and AI-assisted technologies" in flat
+       and "in the writing process" in flat
+       and "Doubao" in flat
        and "During the preparation of this work" in flat
        and "take full responsibility for the content" in flat
+       and "No AI tool was used" in flat
+       and "manuscript preparation process" not in flat
        and tex.find("Declaration of generative AI")
        < tex.find(r"\begin{thebibliography}"))
     ck(f"{tag}: negative E4 result retained", "not met" in tex)
@@ -501,7 +505,8 @@ for tag, (folder, stem, cstem, journal) in VARIANTS.items():
        "Manuscript prepared" not in plain
        and "automatic- differentiation" not in plain
        and "\\ref{" not in plain)
-    ck(f"{tag}: Word AI disclosure", "Generative AI" in plain)
+    ck(f"{tag}: Word AI disclosure",
+       "Declaration of generative AI" in plain and "Doubao" in plain)
     ck(f"{tag}: Word carries repository URL", REPO_URL in plain)
 
 n_pass = sum(1 for _, ok, _ in checks if ok)

@@ -19,7 +19,7 @@
 | CPC: data available at submission | PASS |  |
 | CPC: repository URL resolved | PASS |  |
 | CPC: cover letter carries repository URL | PASS |  |
-| CPC: AI declaration retained and Elsevier-aligned | PASS |  |
+| CPC: AI declaration retained and author-specified wording | PASS |  |
 | CPC: negative E4 result retained | PASS |  |
 | CPC: E4-H censoring retained | PASS |  |
 | CPC: SCAPS sanity-check section and table present | PASS |  |
@@ -153,7 +153,7 @@
 | Solar Energy: data available at submission | PASS |  |
 | Solar Energy: repository URL resolved | PASS |  |
 | Solar Energy: cover letter carries repository URL | PASS |  |
-| Solar Energy: AI declaration retained and Elsevier-aligned | PASS |  |
+| Solar Energy: AI declaration retained and author-specified wording | PASS |  |
 | Solar Energy: negative E4 result retained | PASS |  |
 | Solar Energy: E4-H censoring retained | PASS |  |
 | Solar Energy: SCAPS sanity-check section and table present | PASS |  |
